@@ -204,18 +204,18 @@ export function GuestFormPage() {
                 </div>
                 <div className="flex items-start justify-center my-2">
                     <div className="flex flex-col items-center justify-center">
-                        <div className="text-3xl text-[#A63D52] tracking-widest mb-1 text-nowrap font-bold">晏綸</div>
+                        <div className="text-3xl text-[#A63D52] tracking-widest mb-1 text-nowrap">晏綸</div>
                         <p className="text-[#D8BE8A] text-xl font-['MonteCarlo'] tracking-[0.2em] italic ">Allen</p>
                     </div>
                     <p className="text-[#D8BE8A] text-xl mx-3 mt-2 ">&</p>
                     <div className="flex flex-col items-center justify-center">
-                        <div className="text-3xl text-[#A63D52] tracking-widest mb-1 text-nowrap font-bold">禹蓁</div>
+                        <div className="text-3xl text-[#A63D52] tracking-widest mb-1 text-nowrap">禹蓁</div>
                         <p className="text-[#D8BE8A] text-xl font-['MonteCarlo'] tracking-[0.2em] italic">Agnes</p>
                     </div>
                 </div>
-                <p className='text-center mt-5 italic text-[#97855a] tracking-[0.15em]'>一路上 感謝你們的陪伴 ~</p>
-                <p className='text-center italic text-[#97855a] tracking-[0.15em'>期待與你們共同慶祝這個特別的日子！</p>
-                <p className='text-center italic text-[#97855a] tracking-[0.15em'>誠摯邀請你們的到來</p>
+                <p className='text-center mt-5 italic text-[#97855a] tracking-[0.1em]'>一路上 感謝你們的陪伴 ~</p>
+                <p className='text-center italic text-[#97855a] tracking-[0.1em]'>期待與你們共同慶祝這個特別的日子！</p>
+                <p className='text-center italic text-[#97855a] tracking-[0.1em]'>誠摯邀請你們的到來</p>
                 <div
                     className="
                         mt-6
@@ -298,7 +298,7 @@ export function GuestFormPage() {
                         </p>
 
                         <p className="text-[#7A6A6E] mt-2">
-                        Saturday ・ 午宴
+                            星期六 ・ 午宴
                         </p>
                     </div>
 
@@ -475,7 +475,17 @@ export function GuestFormPage() {
                         className="text-[#616161] border border-gray-300 p-2 rounded-md w-full mb-4"
                     />
                     </div>
-
+                    <div className="mb-4">
+                        <p className="mb-2 font-bold">*想要吃什麼</p>
+                        <select
+                            value={mealType}
+                            onChange={(e) => setMealType(e.target.value)}
+                            className="cursor-pointer border border-gray-300 p-2 rounded-md w-full mb-4"
+                        >
+                            <option value="葷食">葷食</option>
+                            <option value="素食">素食</option>
+                        </select>
+                    </div>
                     <div className="mb-4">
                     <p className="mb-2 font-bold">*想要的喜帖方式</p>
                     <select
@@ -501,7 +511,7 @@ export function GuestFormPage() {
                     </div>
 
                     <div className="mb-4">
-                    <p className="mb-2 font-bold">*留下信箱或Line，把電子喜帖傳給你</p>
+                    <p className="mb-2 font-bold">*留下信箱或LINE ID，把電子喜帖傳給你</p>
                     <input
                         type="text"
                         value={contact}
@@ -510,17 +520,7 @@ export function GuestFormPage() {
                     />
                     </div>
 
-                    <div className="mb-4">
-                    <p className="mb-2 font-bold">*想要吃什麼</p>
-                    <select
-                        value={mealType}
-                        onChange={(e) => setMealType(e.target.value)}
-                        className="cursor-pointer border border-gray-300 p-2 rounded-md w-full mb-4"
-                    >
-                        <option value="葷食">葷食</option>
-                        <option value="素食">素食</option>
-                    </select>
-                    </div>
+                    
 
                     <div className="mb-4">
                     <p className="mb-2 font-bold">想與新人們說的話</p>
