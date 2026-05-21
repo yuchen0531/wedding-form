@@ -749,13 +749,14 @@ export function GuestFormPage() {
                     </div>
                     )}
                     <div className='text-center'>
-                        <button
-                    className="cursor-pointer text-[#9B8D90] underline underline-offset-4 font-bold"
-                    onClick={() => {setStep(1); setSearchResult(null); setSearchName('')}}
-                    >
-                    回到主頁
-                    </button>
                     </div>
+                    <button className="cursor-pointer border border-[#D8BE8A]
+                bg-white
+                text-[#D8BE8A]
+                font-medium
+                transition-all duration-200
+                active:scale-[0.98]
+                hover:bg-[#FBF7F0] px-4 py-2 rounded-full w-full" onClick={() => {setStep(1); setSearchResult(null); setSearchName('')}}>回到主頁</button>
                 </div>
             )}
             {step === 4 && (
