@@ -1,5 +1,5 @@
 import React from 'react'
-import weddingImg from '../assets/ONE06847 (1).jpg'
+import weddingImg from '../assets/ONE06847 (2).jpg'
 
 export function GuestFormPage() {
   const [step, setStep] = React.useState(1)
@@ -56,7 +56,7 @@ export function GuestFormPage() {
               : '未選擇',
     },
     { label: '寄送地址', value: address || '未填寫' },
-    { label: '信箱或 Line', value: contact || '未填寫' },
+    { label: '信箱或 Line ID', value: contact || '未填寫' },
     { label: '餐點', value: mealType },
     { label: '想對新人說的話', value: message || '未填寫' },
   ]
@@ -79,20 +79,20 @@ export function GuestFormPage() {
         return false
     }
 
-    if (!guestCount || Number(guestCount) <= 0) {
+    if ( attendance === '我一定到場見證幸福！' && (Number(guestCount) <= 0 || !guestCount)) {
         setModalMessage('請填寫正確的出席人數')
         setModalOpen(true)
         return false
     }
 
-    if (!invitationType) {
+    if (attendance === '我一定到場見證幸福！' && !invitationType) {
         setModalMessage('請選擇喜帖方式')
         setModalOpen(true)
         return false
     }
 
-    if (!contact.trim()) {
-        setModalMessage('請填寫信箱或 Line')
+    if (attendance === '我一定到場見證幸福！' && !contact.trim()) {
+        setModalMessage('請填寫信箱或 Line ID')
         setModalOpen(true)
         return false
     }
@@ -194,9 +194,8 @@ export function GuestFormPage() {
             </div>
        </div>
        {step === 1 && (
-          <div className='-mt-[75px] z-[20] w-[90%] max-w-[600px] mx-auto'>
+          <div className='-mt-[45px] z-[20] w-[90%] max-w-[600px] mx-auto'>
             <div className="mb-2 font-['Noto_Serif_TC']">
-                <p className="text-[#A63D52] text-lg text-center font-bold tracking-wide  tracking-[0.2em] italic">WEDDING RSVP</p>
                 <div className="flex items-center justify-center my-2 w-full">
                     <div className="h-[1px] w-2/5 bg-[#D8BE8A] "></div>
                     <p className="text-[#D8BE8A] text-3xl mx-3 font-bold">♥</p>
@@ -298,7 +297,7 @@ export function GuestFormPage() {
                         </p>
 
                         <p className="text-[#7A6A6E] mt-2">
-                            星期六 ・ 午宴
+                            星期六 ・ 12:00
                         </p>
                     </div>
 
@@ -534,20 +533,20 @@ export function GuestFormPage() {
                     </div>
 
                     <div className="flex items-center justify-center flex-col my-4">
-                    <button className="cursor-pointer border border-[#D8BE8A]
-                        bg-white
-                        text-[#7A2438]
-                        font-medium
-                        transition-all duration-200
-                        active:scale-[0.98]
-                        hover:bg-[#FBF7F0] px-4 py-2 rounded-full w-2/3 mb-3" onClick={() => {resetForm();setStep(1)}}>返回主頁</button>
                     <button className="cursor-pointer bg-[#8F2F45] text-white
                             font-medium
                             tracking-wide
                             shadow-[0_8px_20px_rgba(143,47,69,0.25)]
                             transition-all duration-200
                             active:scale-[0.98]
-                            hover:bg-[#7A2438] px-4 py-2 rounded-full w-2/3" onClick={() => {if (!validateStep2()) return; setStep(3); scrollToHeight(400);}}>下一步</button>
+                            hover:bg-[#7A2438] px-4 py-2 rounded-full w-2/3 mb-3" onClick={() => {if (!validateStep2()) return; setStep(3); scrollToHeight(400);}}>下一步</button>
+                            <button className="cursor-pointer border border-[#D8BE8A]
+                        bg-white
+                        text-[#7A2438]
+                        font-medium
+                        transition-all duration-200
+                        active:scale-[0.98]
+                        hover:bg-[#FBF7F0] px-4 py-2 rounded-full w-2/3" onClick={() => {resetForm();setStep(1)}}>返回主頁</button>
                     </div>
                 </div>
                 )}
@@ -576,18 +575,12 @@ export function GuestFormPage() {
                     </div>
 
                     <div className="flex items-center justify-center flex-col my-4">
-                    <button className="cursor-pointer border border-[#D8BE8A]
-                        bg-white
-                        text-[#7A2438]
-                        font-medium
-                        transition-all duration-200
-                        active:scale-[0.98]
-                        hover:bg-[#FBF7F0] px-4 py-2 rounded-full w-2/3 mb-3" onClick={() => setStep(2)}>回上一步</button>
+                    
                     <button
                         className="
                             cursor-pointer bg-[#8F2F45] text-white font-medium tracking-wide shadow-[0_8px_20px_rgba(143,47,69,0.25)]
                             transition-all duration-200 hover:bg-[#7A2438] px-4 py-2 rounded-full w-2/3
-                            disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 "
+                            disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2  mb-3"
                         disabled={submitLoading}
                         onClick={submitGuestForm}
                         >
@@ -607,6 +600,13 @@ export function GuestFormPage() {
 
                         {submitLoading ? '送出中...' : '確認送出'}
                         </button>
+                        <button className="cursor-pointer border border-[#D8BE8A]
+                        bg-white
+                        text-[#7A2438]
+                        font-medium
+                        transition-all duration-200
+                        active:scale-[0.98]
+                        hover:bg-[#FBF7F0] px-4 py-2 rounded-full w-2/3" onClick={() => setStep(2)}>回上一步</button>
                     </div>
                 </div>
                 )}
@@ -689,16 +689,16 @@ export function GuestFormPage() {
                             </p>
                         </div>
 
-                        <div>
+                        {searchResult.data['是否出席'] === '我一定到場見證幸福！' && (<div>
                             <p className="text-sm text-[#9D8B8F]">
                             出席成人
                             </p>
                             <p className="font-bold">
                             {searchResult.data['出席成人']}
                             </p>
-                        </div>
+                        </div>)}
 
-                        <div>
+                        {searchResult.data['是否出席'] === '我一定到場見證幸福！' && (<div>
                             <p className="text-sm text-[#9D8B8F]">
                             飲食需求
                             </p>
@@ -709,7 +709,7 @@ export function GuestFormPage() {
                                 ]
                             }
                             </p>
-                        </div>
+                        </div>)}
                         </div>
 
                         <p className="text-sm text-[#7A6A6E] mt-4 leading-relaxed">
